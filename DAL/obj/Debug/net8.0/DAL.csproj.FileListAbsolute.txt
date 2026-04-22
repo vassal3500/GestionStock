@@ -1,0 +1,17 @@
+C:\Users\yaye3\Desktop\GestionStock\DAL\bin\Debug\net8.0\DAL.deps.json
+C:\Users\yaye3\Desktop\GestionStock\DAL\bin\Debug\net8.0\DAL.runtimeconfig.json
+C:\Users\yaye3\Desktop\GestionStock\DAL\bin\Debug\net8.0\DAL.dll
+C:\Users\yaye3\Desktop\GestionStock\DAL\bin\Debug\net8.0\DAL.pdb
+C:\Users\yaye3\Desktop\GestionStock\DAL\bin\Debug\net8.0\Core.dll
+C:\Users\yaye3\Desktop\GestionStock\DAL\bin\Debug\net8.0\Core.pdb
+C:\Users\yaye3\Desktop\GestionStock\DAL\obj\Debug\net8.0\DAL.csproj.AssemblyReference.cache
+C:\Users\yaye3\Desktop\GestionStock\DAL\obj\Debug\net8.0\DAL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\yaye3\Desktop\GestionStock\DAL\obj\Debug\net8.0\DAL.AssemblyInfoInputs.cache
+C:\Users\yaye3\Desktop\GestionStock\DAL\obj\Debug\net8.0\DAL.AssemblyInfo.cs
+C:\Users\yaye3\Desktop\GestionStock\DAL\obj\Debug\net8.0\DAL.csproj.CoreCompileInputs.cache
+C:\Users\yaye3\Desktop\GestionStock\DAL\obj\Debug\net8.0\DAL.csproj.Up2Date
+C:\Users\yaye3\Desktop\GestionStock\DAL\obj\Debug\net8.0\DAL.dll
+C:\Users\yaye3\Desktop\GestionStock\DAL\obj\Debug\net8.0\refint\DAL.dll
+C:\Users\yaye3\Desktop\GestionStock\DAL\obj\Debug\net8.0\DAL.pdb
+C:\Users\yaye3\Desktop\GestionStock\DAL\obj\Debug\net8.0\DAL.genruntimeconfig.cache
+C:\Users\yaye3\Desktop\GestionStock\DAL\obj\Debug\net8.0\ref\DAL.dll

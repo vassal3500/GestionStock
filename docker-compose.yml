@@ -1,0 +1,112 @@
+version: '3.8'
+
+services:
+  # BASE DE DONNÉES POSTGRESQL
+  postgres:
+    image: postgres:16-alpine
+    container_name: gestionstock-postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: GestionStockDB
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d
+    networks:
+      - gestionstock-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d GestionStockDB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # PGADMIN
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: gestionstock-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@gestionstock.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - gestionstock-network
+
+  # API GATEWAY (YARP)
+  gateway:
+    build:
+      context: .
+      dockerfile: Gateway/Dockerfile
+    container_name: gestionstock-gateway
+    ports:
+      - "5000:8080"
+    depends_on:
+      - article-api
+      - stock-api
+      - auth-api
+    networks:
+      - gestionstock-network
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+
+  # AUTH API
+  auth-api:
+    build:
+      context: .
+      dockerfile: Auth.API/Dockerfile
+    container_name: gestionstock-auth-api
+    ports:
+      - "5001:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - gestionstock-network
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=GestionStockDB;Username=admin;Password=admin123
+
+  # ARTICLE API
+  article-api:
+    build:
+      context: .
+      dockerfile: Article.API/Dockerfile
+    container_name: gestionstock-article-api
+    ports:
+      - "5002:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - gestionstock-network
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=GestionStockDB;Username=admin;Password=admin123
+
+  # STOCK API
+  stock-api:
+    build:
+      context: .
+      dockerfile: Stock.API/Dockerfile
+    container_name: gestionstock-stock-api
+    ports:
+      - "5003:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - gestionstock-network
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=GestionStockDB;Username=admin;Password=admin123
+
+volumes:
+  postgres_data:
+
+networks:
+  gestionstock-network:
+    driver: bridge
